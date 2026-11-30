@@ -1,6 +1,6 @@
 # HANDOFF — One page: what is open, and where to start
 
-> **Status:** Proposed · **Version:** 1.0.2 · **Last updated:** 2026-11-30 · **Owner:** Roshan Sahu
+> **Status:** Proposed · **Version:** 1.0.3 · **Last updated:** 2026-11-30 · **Owner:** Roshan Sahu
 > **Repository state:** Greenfield. Documentation suite frozen at 1.0.0; nothing is built.
 
 **Purpose.** Hand the suite over: the open items that are still open, and the first three tasks to execute.
@@ -13,7 +13,7 @@
 | Item | Value |
 |---|---|
 | Clause gate | **151/151** clauses with a test · **151/151** with a screen · **0 uncovered** · **0 unscreened** · 151/151 fully covered on both legs · **exit 0** |
-| Other gates | traceability gaps **0** · links **1,016 across 45 files**, 0 broken · ids 0 · markers 16/16, 0 violations · mermaid 37/37 · duplicate sentences 0 · literal checks 47/47 |
+| Other gates | traceability gaps **0** · **all relative links resolve; see CI step 'doccheck link'** · ids 0 · markers 16/16, 0 violations · mermaid 37/37 · duplicate sentences 0 · literal checks 47/47 |
 | Tests defined | 361 TC rows, of which 238 carry a `Covers` list |
 | Code | none. Every task in [PHASES.md](PHASES.md) is `Proposed` |
 
