@@ -32,6 +32,12 @@ jobs:
       - name: "Python version"
         run: python3 --version
 
+      - name: "Install Python gate dependencies"
+        # markdown-it-py, pinned in requirements.txt. doccheck.py needs it to parse
+        # the documents; it was installed by hand in the author's environment at first,
+        # which is exactly the kind of hidden dependency this workflow exists to catch.
+        run: pip install -r requirements.txt
+
       # ----------------------------------------------------------------- Node
       - name: "Set up Node"
         uses: actions/setup-node@v4
