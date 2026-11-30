@@ -47,6 +47,13 @@ The handoff sheet is [docs/HANDOFF.md](docs/HANDOFF.md).
 | [WIREFRAMES](docs/WIREFRAMES.md) | 1.0.5 | [DOCUMENTATION-INDEX](docs/DOCUMENTATION-INDEX.md) | 1.0.5 |
 | [HANDOFF](docs/HANDOFF.md) | 1.0.0 | [CHANGELOG](CHANGELOG.md) | 1.0.0 |
 
+### Post-freeze amendments — 2026-11-30 (still suite 1.0.0)
+
+- **[HANDOFF.md](docs/HANDOFF.md) 1.0.2.** Link count corrected to the measured **1,016 across 45 files** (it read 948 from before `HANDOFF.md` itself and the index row were added; §2.6 below added ten of the 1,016). The clause-gate result is now stated in §1 instead of by reference to output that is not in the file. A dangling "in the run below" is gone.
+- **New §2.6, five items with no owner.** Name "Kosha" and `applicationId` availability (Play + trademark — the id is permanent after first publish), the privacy-policy hosting URL, signing-key custody, the reference device that `D-176`–`D-186` must be measured on, and `minSdk`/`targetSdk` verification against the current Play deadline. Four of the five cannot be produced by any phase task, which is why they are on the handoff rather than in the plan.
+- **CI added.** [.github/workflows/docs-gates.yml](.github/workflows/docs-gates.yml) runs all eight gates on every push and pull request, with `npm ci` under `tools/` for the Mermaid check. The gates were previously only runnable by hand.
+- **No `LICENSE` file.** `L-01` (Apache-2.0 / MIT / GPL-3.0) is still undecided, so the repository has none. GitHub will report "license: none" until you choose.
+
 ### Changed immediately before the freeze
 
 - **`AF-27.a` is tested.** `TC-BK-10` now lists `AF-27.a` in its `Covers` cell and asserts a **versioned header** as a fourth condition: the file's first bytes parse as the `KBK` magic plus `formatVersion` and the encryption-flag byte. A sidecar file fails the one-file check; a missing header fails the header check.

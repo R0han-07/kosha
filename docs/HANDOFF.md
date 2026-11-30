@@ -1,6 +1,6 @@
 # HANDOFF — One page: what is open, and where to start
 
-> **Status:** Proposed · **Version:** 1.0.1 · **Last updated:** 2026-11-29 · **Owner:** Roshan Sahu
+> **Status:** Proposed · **Version:** 1.0.2 · **Last updated:** 2026-11-30 · **Owner:** Roshan Sahu
 > **Repository state:** Greenfield. Documentation suite frozen at 1.0.0; nothing is built.
 
 **Purpose.** Hand the suite over: the open items that are still open, and the first three tasks to execute.
@@ -12,8 +12,8 @@
 
 | Item | Value |
 |---|---|
-| Clause gate | **151/151** clauses with a test · **151/151** with a screen · 0 uncovered · 0 unscreened · exit 0 |
-| Other gates | traceability gaps **0** · links 948/0 · ids 0 · markers 16/16/0 · mermaid 37/37 · duplicate sentences 0 · literal checks 47/47 |
+| Clause gate | **151/151** clauses with a test · **151/151** with a screen · **0 uncovered** · **0 unscreened** · 151/151 fully covered on both legs · **exit 0** |
+| Other gates | traceability gaps **0** · links **1,016 across 45 files**, 0 broken · ids 0 · markers 16/16, 0 violations · mermaid 37/37 · duplicate sentences 0 · literal checks 47/47 |
 | Tests defined | 361 TC rows, of which 238 carry a `Covers` list |
 | Code | none. Every task in [PHASES.md](PHASES.md) is `Proposed` |
 
@@ -65,7 +65,21 @@ The **Play Developer registration carries a one-time fee** — see `OQ-4` in [DE
 
 `D-195` declares that `CF-11.a` ("Unlimited nesting") and `CF-14.a` ("Many-to-many, unlimited") cannot be proven literally — no test can prove the absence of a limit — and must be reported **`partial`**, tested by proxy at folder depth 20 and 500 tag applications.
 
-The frozen clause gate has **no `partial` state**: it prints only `+`/`-`. Both clauses therefore read as **covered** in the run below, because `TC-ORG-01`'s Covers cell lists `CF-11.a` and `SCR-06` names it. The gate is not lying about what it measured; it is measuring a weaker thing than `D-195` requires. Whoever builds the gate in code should add a third state and mark these two `partial`, so the pass count and the decision agree.
+The frozen clause gate has **no `partial` state**: it prints only `+`/`-`. Both clauses therefore read as **covered** in the frozen 151/151 count stated in §1, because `TC-ORG-01`'s Covers cell lists `CF-11.a` and `SCR-06` names it. The gate's own output shows `CF-11.a  +  +  TC-ORG-01` and `CF-14.a  +  +  TC-ORG-17`; neither is marked `partial`. The gate is not lying about what it measured; it is measuring a weaker thing than `D-195` requires. Whoever builds the gate in code should add a third state and mark these two `partial`, so the pass count and the decision agree.
+
+### 2.6 Five items with no owner yet
+
+These are not documentation gaps — the documents say what to do. They are **decisions and assets outside the repository** that must exist before the release they gate, and no task in [PHASES.md](PHASES.md) currently produces them.
+
+| Item | What is open | What closes it | Blocks |
+|---|---|---|---|
+| **Name "Kosha" and `applicationId` availability** | `OQ-1` assumes "Kosha" is clear; the `applicationId` is `com.roshansahu.kosha` (`D-101`, `BRANDING.md`, AC-BRN-03) and is **permanent after the first publish**. Neither has been checked against Play's name policy or a trademark register. | Check the Play Store for an existing listing using the name, check the name in the jurisdictions you care about, and confirm the package id is unclaimed. Do this **before** the first upload — after that the id cannot change. | `PH-12` release; a name conflict found late means a rename after publish |
+| **Privacy-policy hosting URL** | [SECURITY.md](SECURITY.md) §11 and [ASO-AND-LANDING.md](ASO-AND-LANDING.md) §7 define the policy's *content*, but there is no hosted URL. Play will not accept the listing without one. | Choose a host (a GitHub Pages static page is the cheapest option, and the content is already written) and put the live URL in the listing fields. | `PH-12` release listing |
+| **Signing-key custody** | [DEPLOYMENT.md](DEPLOYMENT.md) §3 specifies Play App Signing plus an owner-held upload key, and says the keystore must never be in this workspace or repository. **The key does not exist yet**, and no custodian is named. | Generate the upload keystore, then record: who holds it, where the two offline copies and their passwords are, and the CI secret name. Losing the upload key means a support request to Google; losing it while unbacked-up can end the listing. | `PH-12` release; any signed build |
+| **The reference device for `D-176`–`D-186`** | Every one of those eleven numbers is a budget to be *measured*, and [PERFORMANCE.md](PERFORMANCE.md) §8 says a budget is only met by a run on the **class-M reference device** with the model and commit recorded. No device is named or owned. | Buy or designate one device, name the model here, and record it with every measurement in [CHANGELOG.md](../CHANGELOG.md). Without it, `D-176`–`D-186` can never leave `unvalidated`. | `PH-03`, `PH-04`, `PH-05`, `PH-06`, `PH-07`, `PH-08`, `PH-09`, `PH-11` — every performance task |
+| **`minSdk` / `targetSdk` against the current Play deadline** | `minSdk = 26` is locked (`D-110`). `targetSdk` is deliberately **not** a number: [DEPLOYMENT.md](DEPLOYMENT.md) §2 requires checking the current Play requirement before every release (`U-04`). The requirement advances every year, so a number written here today is wrong by the time you ship. | Verify both at `PH-00-02` and again at each release; record the value and the date in [CHANGELOG.md](../CHANGELOG.md). | `PH-00-02` (first check), `PH-12` (final check) |
+
+**Why these belong in a handoff and not in a phase.** Four of the five are things a phase cannot do — you cannot code a trademark check, buy a device, or register an account inside a task. They are listed together so they are not discovered at `PH-12`, when each one becomes a release blocker with no lead time.
 
 ## 3. First three tasks to start with
 

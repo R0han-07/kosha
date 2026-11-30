@@ -1,0 +1,88 @@
+name: "Documentation gates"
+
+# Every gate in this repository runs here. If any one of them fails, the job fails.
+# This workflow is the CI half of the argument in docs/TESTING.md: a gate that only
+# runs on the author's machine is a claim, not a check.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: "Run all documentation gates"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+
+      # ---------------------------------------------------------------- Python
+      - name: "Set up Python"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "Python version"
+        run: python3 --version
+
+      # ----------------------------------------------------------------- Node
+      - name: "Set up Node"
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: "Install Mermaid check dependencies"
+        # jsdom + mermaid, pinned by tools/package-lock.json. npm ci (not install)
+        # so the lockfile is authoritative and the check is reproducible.
+        working-directory: tools
+        run: npm ci
+
+      # ---------------------------------------------------------------- Gates
+      # Each gate is its own step, so a failure names the gate and not just the job.
+
+      - name: "Gate 1/8 - traceability (requirement to test evidence)"
+        run: python3 tools/traceability.py
+
+      - name: "Gate 2/8 - verify-literals (every authored number has a decision)"
+        run: python3 tools/verify-literals.py
+
+      - name: "Gate 3/8 - doccheck link (relative links resolve)"
+        run: python3 tools/doccheck.py link
+
+      - name: "Gate 4/8 - doccheck marker (fixture markers only where permitted)"
+        run: python3 tools/doccheck.py marker
+
+      - name: "Gate 5/8 - doccheck id (no duplicate or dangling ids)"
+        run: python3 tools/doccheck.py id
+
+      - name: "Gate 6/8 - mermaid (all diagrams parse)"
+        run: node tools/mermaid-check.mjs
+
+      - name: "Gate 7/8 - dupe-sentences (no boilerplate across screens)"
+        run: python3 tools/dupe-sentences.py
+
+      - name: "Gate 8/8 - clause-gate (D-196 explicit two-way clause ties)"
+        # Exits 1 if any P0 clause has no owning TC row or no owning screen section.
+        run: python3 tools/clause-gate.py
+
+      # ------------------------------------------------------------- Summary
+      - name: "Gate summary"
+        if: always()
+        run: |
+          {
+            echo "### Documentation gates - ${{ job.status }}"
+            echo ""
+            if [ "${{ job.status }}" = "success" ]; then
+              echo "All eight gates exited 0."
+            else
+              echo "At least one gate failed. The failing gate is named in the step list above."
+              echo "Reproduce it locally with the same command shown in that step."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
