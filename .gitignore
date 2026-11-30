@@ -21,3 +21,6 @@ out/
 .DS_Store
 Thumbs.db
 tools/install.log
+
+# Tool caches
+.cache/
